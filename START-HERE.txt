@@ -1,0 +1,17 @@
+Krikbuzz Live | Private website source | ba0c762
+Windows: install Node.js 24 with npm, extract the ZIP, double-click Start-Windows.bat.
+Keep the terminal open. Visit http://localhost:8787 when ready.
+The first run requires internet access. Local storage starts empty.
+For Groq, create .dev.vars next to package.json, set GROQ_API_KEY=your_new_key
+and restart. Never commit or share this file. Without a key, local fallback is used.
+For admin testing set ADMIN_PASSWORD (12+ characters) in .dev.vars. See tests/worker.mjs.
+For automated tests use Git Bash with Node 24 and npm ci, then
+bash scripts/build.sh
+node tests/grounding.mjs
+node tests/a11y.mjs
+node tests/controls.mjs
+node tests/integration.mjs
+bash tests/test.sh
+This is the web Worker version, not the separate Java app. Do not publish the
+private site's hosting metadata as your own. Configure your own deployment
+and D1 binding before hosting. See README.md for owner identity requirements.

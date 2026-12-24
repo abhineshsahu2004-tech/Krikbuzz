@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krikbuzz Live • India v Australia</title>
+<meta name="theme-color" content="#082d32"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css"></head><body>
+<a class="skip" href="#ask">Skip to Ask the match</a>
+<header id="live"><strong><img src="/icon.svg" width="34" height="34" alt="">Krikbuzz <em>Live</em></strong><nav aria-label="Match navigation"><a href="#live" class="active" aria-current="location">Live match</a><a href="#play">Scorecard</a><a href="#predict">Predict</a><a href="#questions">Ask</a><a href="#chat">Fan chat</a></nav>
+<div class="row"><button id="alerts" aria-label="Wicket alerts" title="Wicket notifications" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 6 2 6 2 8H3c0-2 2-2 2-8M10 21q2 2 4 0"/></svg><span>Wicket alerts</span></button><button id="account">Sign in</button></div></header>
+<main>
+<section class="hero" aria-label="Live scoreboard">
+<div class="content">
+<div class="tag"><span id="status" role="status">Connecting…</span><span>T20 demo</span><span id="innings"></span></div>
+<h1>India <small>vs</small> Australia</h1>
+<div class="scoreline"><div id="score" role="img" aria-label="Loading score">Loading…</div><span id="overs"></span></div>
+<div id="meta"></div>
+<div class="recent"><span>Last 6</span><div id="chips" role="group" aria-label="Recent deliveries"></div></div>
+</div></section>
+<div id="scoreUpdate" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="chase" hidden></div>
+<div id="alertInfo" role="status"></div><div id="toast" role="status"></div><div id="notice" role="alert"></div>
+<div class="grid"><div>
+<section id="play"><div class="tabs">
+<button aria-pressed="true" aria-controls="feed" id="tabLive">Ball by ball</button><button aria-pressed="false" aria-controls="batting" id="tabBat">Scorecard</button>
+<button id="manage" type="button" hidden>AI setup</button></div>
+<div class="strip"><span id="lastOver">Current over</span><small id="ai"></small></div>
+<div id="feed" tabindex="0" aria-label="Latest deliveries" role="region">Waiting for play…</div>
+<div id="batting" hidden tabindex="0" role="region" aria-label="Batting scorecard">Waiting for play…</div>
+<label class="announce"><input type="checkbox" id="announce" checked> Announce scores to screen readers</label></section>
+<section id="recap" hidden><h2 id="recapTitle"></h2><ul id="highlights"></ul></section>
+</div><div>
+<section id="predict"><div class="row"><h2 id="prediction">Predict next over</h2><span class="points">+10 pts</span></div><p id="hint" role="status">Choose the runs before play starts.</p>
+<div id="picks" aria-label="Runs in next over" role="group"><button disabled>0-5</button><button disabled>6-10</button><button disabled>11+</button></div>
+<h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v6m-5 1h10"/></svg>Leaderboard</h3><div id="leaders" tabindex="0" role="region" aria-label="Leaderboard">Loading…</div></section>
+<section id="questions"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 4 2.5 7 6 2-6 2.5L10 22l-2.5-6.5L1 13l6.5-2ZM19 1v7m-3.5-3.5h7"/></svg>Ask the match</h2><form id="ask" aria-label="Ask the match" tabindex="-1"><input aria-label="Match question" placeholder="Who is the top scorer?" maxlength="300" required><button type="button" id="voice" aria-label="Ask by voice" title="Ask by voice"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg></button><button>Ask</button></form><div id="quick"><button>Top scorer</button><button>Run rate</button><button>Last ball</button></div><p id="voiceStatus" role="status"></p><button type="button" id="localMic" hidden>Use on-device voice</button><p id="answer" role="status"></p></section>
+<section id="chat"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4ZM8 9h8m-8 4h4"/></svg>Fan chat</h2><form id="send" aria-label="Send a chat message"><input aria-label="Chat message" placeholder="Join the conversation" maxlength="400" required><button>Send</button></form><p id="chatError" role="alert"></p><small id="moderation"></small><div id="chatUpdate" class="sr-only" role="status" aria-atomic="true"></div><div aria-live="off" id="messages" role="log" aria-label="Fan messages" tabindex="0"></div></section>
+</div></div>
+</main>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<h2 id="settingsTitle">AI setup</h2>
+<p>Connect Groq for commentary, chat moderation and match questions. Chat and questions may be sent to Groq. Usage limits may apply.</p>
+<form id="setup">
+<label>Groq API key<input type="password" id="secret" placeholder="gsk_…" autocomplete="off" required maxlength="160" spellcheck="false"></label>
+<small>Only a verified key is saved, encrypted on the server. Never share it in chat.</small>
+<button id="verify">Verify and connect</button></form>
+<p role="status" id="setupStatus"></p>
+<button id="removeKey" hidden>Disconnect Groq</button>
+<hr><button id="admin">Switch to admin</button>
+<button id="closeSetup">Close</button>
+</dialog>
+<dialog aria-labelledby="authTitle"><form id="auth"><h2 id="authTitle">Sign in</h2>
+<label id="nameLabel" hidden>Name<input id="name" maxlength="40" autocomplete="name"></label>
+<label>Email<input type="email" id="email" required autocomplete="email"></label>
+<label>Password · 8+ characters<input type="password" id="password" required minlength="8" autocomplete="current-password"></label>
+<span id="error" role="alert"></span>
+<button id="submit">Sign in</button><button type="button" id="toggle">Create account</button><button type="button" id="close">Close</button></form></dialog>
+<script src="/app.js"></script></body></html>

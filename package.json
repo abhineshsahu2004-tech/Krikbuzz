@@ -1,0 +1,23 @@
+{
+  "name": "krikbuzz-live",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "^2"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.25.0",
+    "https-proxy-agent": "^7.0.6",
+    "jsdom": "^31.3.0",
+    "miniflare": "^5.20261217.1",
+    "redis": "^5.8.0",
+    "wrangler": "^4.40.0",
+    "ws": "^8.18.0"
+  }
+}
