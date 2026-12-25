@@ -9,3 +9,5 @@ node_modules/
 worker/assets.js
 .openai/
 .dev.vars
+
+!.env.example

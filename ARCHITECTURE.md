@@ -54,3 +54,35 @@ Run `tests/check.mjs` only against an isolated instance: it creates
 accounts and posts chat messages. Keep credentials out of source
 control. Configure runtime secrets through Wrangler, never in browser
 assets.
+
+## Architecture Diagram
+
+    Browser / PWA
+          |
+    REST + WebSocket
+          |
+    Cloudflare Worker
+          |
+          +---- Cloudflare D1
+          +---- Groq AI
+          +---- Web Push Service
+                       |
+                 Service Worker
+
+## Data Model
+- fans: User accounts and roles
+- sessions: Authentication sessions
+- balls: Cricket delivery records
+- picks: Fan predictions
+- chat: User messages
+- cache: Commentary and summaries
+- calls: AI usage tracking
+- pushsubs: Push subscriptions
+
+## Design Trade-offs
+- D1 simplifies storage but may face contention at scale.
+- WebSockets enable live updates but require reconnect handling.
+- Cached AI responses reduce cost but limit variation.
+- Local fallback improves reliability.
+- On-demand simulation reduces idle resource usage.
+- Push delivery depends on browser support and permissions.

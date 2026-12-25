@@ -10,3 +10,36 @@ For private hosting configure OWNER_EMAIL and VAULT_KEY (32 random bytes encoded
 While spectators are connected the match uses a 2700 ms clock. When idle, elapsed balls are materialized on demand in transactional groups, up to 3840 per request. Socket replay starts after the last acknowledged seq. The browser switches to HTTP sync during socket failures. A gateway must support WebSocket upgrade for the full realtime contract. For large deployments split writers by match, share event streams across replica hubs, limit replay and cache aggregate queries.
 
 Run node tests/controls.mjs and node tests/integration.mjs after build for UI event tests and SQLite with mocked Groq. bash tests/test.sh runs isolated local contract and WebSocket tests. No hosted credentials are in the repository.
+
+## Live Demo
+https://krikbuzz.krikbuzz-live-11.workers.dev/
+
+## Environment Setup
+Copy .env.example to .dev.vars and configure runtime credentials. Never commit actual secrets.
+
+## Test Logins
+- Fan: Create an account using signup.
+- Local Admin: admin@krikbuzz.local
+- Password: Configure ADMIN_PASSWORD locally with 12 or more characters.
+
+## Feature Status
+- Authentication and authorization: Implemented
+- Live match simulation: Implemented
+- WebSocket and reconnect: Locally tested
+- Predictions and leaderboard: Locally tested
+- Chat and moderation: Implemented
+- AI commentary and Ask Match: Implemented
+- AI innings summary: Implemented
+- Offline PWA: Implemented
+- Voice input: Browser dependent
+- Wicket alerts: Open-tab verified
+- Closed-tab notifications: Unresolved
+
+## AI Usage Log
+- ChatGPT assisted with development, debugging, documentation and deployment.
+- Groq supports commentary, moderation, match questions and highlights.
+- Statistical answers use recorded match data.
+- Local fallback maintains availability.
+
+## Testing and Limitations
+50 concurrent WebSocket clients tested locally. Production latency exceeded the one-second target during testing. Production reconnect and scoring require further verification.
