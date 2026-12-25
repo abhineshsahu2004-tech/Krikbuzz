@@ -107,7 +107,7 @@ for(let id of ['ask','send'])$(id).onsubmit=async e=>{
  e.preventDefault();$('notice').textContent='';let input=$(id).firstElementChild;
  if(id==='ask')stopVoice(true);
  if(id==='send'&&!user)return dialog.showModal();
- try{if(id==='ask'){$('answer').textContent='Checking scorecard…';$('answer').textContent=(await api('ask',{question:input.value})).answer}
+ try{if(id==='ask'){$('answer').textContent='Checking scorecard…';$('answer').textContent=(await api('ask',{question:input.value})).answer;input.value=''}
  else{
    $('chatError').textContent='';const draft=input.value;
    const button=$(id).querySelector('button');if(button.disabled)return;
