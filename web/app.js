@@ -223,7 +223,7 @@ function wicket(b){
  const title='Wicket! '+b.batter+' is out',body=b.team+' '+b.runs+'/'+b.wickets+' · '+b.overs+' overs'
  $('toast').textContent=title+' · '+body
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',5500)
- if(mode==='tab'&&window.Notification?.permission==='granted'){
+ if((mode==='tab'||mode==='push')&&window.Notification?.permission==='granted'){
   const opts={body,tag:'wicket'+b.seq,icon:'/icon.svg'}
   if(registration)registration.showNotification(title,opts).catch(()=>{})
   else try{new Notification(title,opts)}catch{}
